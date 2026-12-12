@@ -8,8 +8,8 @@ Kursi Java Advanced ka vetëm një vend të lirë dhe kushton 100 €. Ana ka pl
 
 | Kërkesa | Rezultati | Pagesa e re | Vende të lira pas kërkesës |
 |---|---|---|---|
-| Ana | CONFIRMED | 90 € | 0 |
-| Beni | FULL | Asnjë | 0 |
+| Student1 | CONFIRMED | 90 € | 0 |
+| Student2 | FULL | Asnjë | 0 |
 
 Shumat ruhen në centë. Pagesat, rezervimet dhe njoftimet regjistrohen në lista lokale. Nuk ka pagesa ose mesazhe reale. Kërkesat ekzekutohen njëra pas tjetrës.
 
