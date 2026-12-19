@@ -1,6 +1,6 @@
 namespace IspLab;
 
-public sealed class ReservationService : IPortal
+public sealed class ReservationService : IBooking, IAdministration
 {
     private readonly IPaymentPort payment;
     private readonly Seats seats = new();
