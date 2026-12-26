@@ -41,7 +41,20 @@ public sealed class Reservation
         public Reservation Build()
         {
             // TODO 1: kontrollo fushat dhe kanalet. Përdor ArgumentException.
+            if (string.IsNullOrWhiteSpace(student) || string.IsNullOrWhiteSpace(course))
+                throw new ArgumentException("Studenti dhe kursi jane te detyrueshm.");
+
+            if (!mail && !sms)
+                throw new ArgumentException("Duhet te aktivizohet se paku një kanal.");
+
+            if (mail && string.IsNullOrWhiteSpace(email))
+                throw new ArgumentException("Emaili kerkon adrese.");
+
+            if (sms && string.IsNullOrWhiteSpace(phone))
+                throw new ArgumentException("SMS kerkon numer telefoni.");
+
             return new Reservation(student, course, email, phone, mail, sms, priority);
         }
+
     }
 }
