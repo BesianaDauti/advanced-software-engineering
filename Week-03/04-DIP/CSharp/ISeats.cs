@@ -6,7 +6,9 @@ using System.Threading.Tasks;
 
 namespace DipLab
 {
-    internal interface ISeats
+    public interface ISeats
     {
+        public bool Available(Course course);
+        public void Take(Course course);
     }
 }

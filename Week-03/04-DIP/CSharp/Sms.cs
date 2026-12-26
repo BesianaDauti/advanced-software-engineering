@@ -1,6 +1,6 @@
 namespace DipLab;
 
-public sealed class Sms
+public sealed class Sms: INotify
 {
     public List<string> Messages { get; } = new();
 

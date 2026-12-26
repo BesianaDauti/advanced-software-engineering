@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace DipLab
 {
-    internal interface IPricing
+    public interface IPricing
     {
     }
 }

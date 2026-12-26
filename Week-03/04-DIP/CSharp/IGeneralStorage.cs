@@ -6,7 +6,10 @@ using System.Threading.Tasks;
 
 namespace DipLab
 {
-    internal interface IGeneralStorage
+    public interface IGeneralStorage
     {
+        IReadOnlyList<Reservation> Rows();
+        int Count();
+        void Save(Reservation r);
     }
 }

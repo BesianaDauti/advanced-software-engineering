@@ -6,7 +6,12 @@ using System.Threading.Tasks;
 
 namespace DipLab
 {
-    internal interface INotify
-    {
-    }
+    
+        public interface INotify
+        {
+            IReadOnlyList<string> Messages { get; }
+
+            void Send(Reservation r);
+        }
+  
 }

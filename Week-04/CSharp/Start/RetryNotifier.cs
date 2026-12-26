@@ -7,6 +7,14 @@ public sealed class RetryNotifier : INotifier
     public void Send(string to, string msg)
     {
         // TODO 2. Riprovo vetëm një herë pas TemporaryFailure.
-        next.Send(to, msg);
+        try
+        {
+
+            next.Send(to, msg);
+        }
+        catch (TemporaryFailure t)
+        {
+            next.Send(to, msg);
+        }
     }
 }

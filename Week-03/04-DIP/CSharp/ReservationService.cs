@@ -1,6 +1,14 @@
+using System.Collections.Generic;
+
 namespace DipLab;
 
-public sealed class ReservationService : IBooking, IAdministration
+public sealed class ReservationService(
+    IPaymentPort payment,
+    IGeneralStorage storage,
+    ISeats seats,
+    IPricing pricing,
+    INotify notifier,
+    Course course) : IBooking, IAdministration
 {
     public Card Payment { get; } = new();
     private readonly Seats seats = new();
@@ -8,6 +16,7 @@ public sealed class ReservationService : IBooking, IAdministration
     public Pricing Pricing { get; } = new();
     public MemoryStore Store { get; } = new();
     public Sms Notifier { get; } = new();
+
 
     public string Reserve(Student student)
     {
@@ -28,4 +37,5 @@ public sealed class ReservationService : IBooking, IAdministration
         if (number <= 0) throw new ArgumentOutOfRangeException(nameof(number));
         Course.Seats += number;
     }
+
 }

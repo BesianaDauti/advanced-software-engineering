@@ -1,6 +1,6 @@
 namespace DipLab;
 
-public sealed class MemoryStore
+public sealed class MemoryStore : IGeneralStorage
 {
     public List<Reservation> Rows { get; } = new();
     public int Count() => Rows.Count;
