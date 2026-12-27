@@ -7,6 +7,18 @@ public sealed class LoggingNotifier : INotifier
     public void Send(string to, string msg)
     {
         // TODO 3: regjistro START dhe rezultatin, përcill gabimin.
-        next.Send(to, msg);
+        //next.Send(to, msg);
+
+        Logs.Add("START");
+        try
+        {
+            next.Send(to, msg);
+            Logs.Add("SUCCESS");
+        }
+        catch
+        {
+            Logs.Add("FAILED");
+            throw;
+        }
     }
 }

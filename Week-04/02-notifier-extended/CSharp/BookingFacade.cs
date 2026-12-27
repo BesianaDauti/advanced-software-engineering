@@ -28,7 +28,20 @@ public sealed class BookingFacade
     public string Reserve(Reservation r)
     {
         // TODO 4: kontrollo kursin, dublikatat, kapacitetin dhe pagesën.
+        if (r.Course != course.Title)
+            throw new ArgumentException("Kursi i panjohur");
+
+        if (repo.Contains(r))
+            return "ALREADY_BOOKED";
+
+        if (!course.Available())
+            return "FULL";
+
+        if (!payment.Pay())
+            return "PAYMENT_DECLINED";
+
         repo.Save(r);
+        course.Take();
         return NotifyStudent(r);
     }
 

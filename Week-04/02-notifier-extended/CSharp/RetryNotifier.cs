@@ -12,7 +12,20 @@ public sealed class RetryNotifier : INotifier
     public void Send(string to, string msg)
     {
         // TODO 2b: përgjithëso riprovimin duke përdorur limit.
-        try { next.Send(to, msg); }
-        catch (TemporaryFailure) { next.Send(to, msg); }
+        //try { next.Send(to, msg); }
+        //catch (TemporaryFailure) { next.Send(to, msg); }
+
+        for (int retry = 0; ; retry++)
+        {
+            try
+            {
+                next.Send(to, msg);
+                return;
+            }
+            catch (TemporaryFailure) when (retry < limit)
+            {
+
+            }
+        }
     }
 }

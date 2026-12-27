@@ -19,6 +19,22 @@ public sealed class Channels
     public string Send(Reservation r)
     {
         // TODO 6: trajto kanalet veçmas.
-        return "TODO";
+
+        int requested = 0;
+        int sent = 0;
+        if (r.Mail)
+        {
+            requested++;
+            if (config.EmailEnabled && Attempt(email, r.Email, r.Course)) sent++;
+        }
+
+        if (r.Sms)
+        {
+            requested++;
+            if (config.SmsEnabled && Attempt(sms, r.Phone, r.Course)) sent++;
+        }
+
+        if (sent == 0) return "SAVED_UNSENT";
+        return sent == requested ? "CONFIRMED" : "PARTIAL";
     }
 }

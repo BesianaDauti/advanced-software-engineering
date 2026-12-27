@@ -41,6 +41,33 @@ public static class Lab
 
     public static int Main(string[] args)
     {
+        if (args.Contains("timing"))
+        {
+            var inside = new List<long>();
+            var outside = new List<long>();
+            var cfg = AppConfig.GetInstance();
+
+            for (int i = 0; i < 20; i++)
+            {
+                var t = new TimingNotifier(new EmailNotifier(1));
+                new RetryNotifier(t, cfg).Send("Student1", "test");
+                inside.AddRange(t.Nanos);
+
+                var u = new TimingNotifier(new RetryNotifier(new EmailNotifier(1), cfg));
+                u.Send("Student1", "test");
+                outside.AddRange(u.Nanos);
+            }
+
+            double Median(List<long> x)
+            {
+                var s = x.OrderBy(v => v).ToList();
+                return (s[(s.Count - 1) / 2] + s[s.Count / 2]) / 2.0;
+            }
+
+            Console.WriteLine($"Retry(Timing): n={inside.Count}, mediana={Median(inside)} ns");
+            Console.WriteLine($"Timing(Retry): n={outside.Count}, mediana={Median(outside)} ns");
+            return 0;
+        }
         if (args.Contains("extended")) return ExtendedLab.Run(args.Contains("extra"));
         for (int n = 0; n <= 2; n++)
         {
